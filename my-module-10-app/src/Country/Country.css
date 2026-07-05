@@ -1,0 +1,19 @@
+.country{
+    padding: 10px;
+    margin: 10px;
+    gap: 10px;
+    /* border-color: salmon; */
+    border: 2px solid aqua;
+    border-radius: rounded;
+    /* background: gre  en; */
+}
+
+.country-button{
+    padding:10px;
+    background: black;
+}
+
+.country-viewed{
+    background: brown;
+    color: black;
+}
