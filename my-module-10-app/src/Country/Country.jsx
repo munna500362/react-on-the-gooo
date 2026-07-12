@@ -1,37 +1,23 @@
 import React, { useState } from 'react';
 import './Country.css'
 
-const Country = ({country, visitorCountriesfunction}) => {
+const Country = ({country}) => {
 
-            const [Viewed, Setviewed] = useState(false)
-
-    const countryBtnHandler = () =>{
-        // Setviewed (true)
-        // if(Viewed){
-        //     Setviewed(false)
-        // }
-        // else{
-        //     Setviewed(true)
-        // }
-
-        Setviewed(!Viewed)
-        visitorCountriesfunction(country)
+    const [visit, setvisit] = useState(country)
+    const handlecountry = () =>{
+        console.log("Visit")
     }
-    
-    // console.log(country.ccn3.ccn3)
+    // console.log(country.population.population)
     return (
-        <div className={`country ${Viewed ? 'country-viewed' : 'Not viewed'}`}>
-            <img src={country.flags.flags.png} alt={country.flags.flags.alt} />   
-            <h2>Name: {country.name.common}</h2> 
-            <p>Population : {country.population.population}</p>
-            <p>Area : {country.area.area} || {country.area.area > 30000 ? "Big Country" : "Small Country"}</p>
-            <button className='country-button' onClick={countryBtnHandler}>
-                {Viewed ? "Visited" : "Not Visited"}
-            </button>
-
+        <div>
+            <img src={country.flags.flags.png} alt={country.flags.flags.alt} />
+            <p> Country Name: {country.name.common}</p>
+            
+            <p> Population: {country.population.population} & {country.population.population> 300000?"Big Country": "Small Country"}</p>
+            <p>continents : {country.continents.continents}</p>
+            <button className="CountryButton" onClick={handlecountry}>Not Visited</button>
         </div>
     );
 };
 
 export default Country;
-

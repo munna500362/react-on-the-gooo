@@ -1,43 +1,34 @@
-import React, { use, useState } from 'react';
+import React, { use } from 'react';
 import Country from '../Country/Country';
-import './Countries.css'
 
-const countries = ({CountriesPromise}) => {
-   const  countriesData = use(CountriesPromise)
-   const countries = countriesData.countries
-   
-   const [visitedCountries, SetvisitedCountries] = useState([])
+const Countries = ({Countriespromise}) => {
 
-   const visitorCountriesfunction = (country) =>{
-    // console.log("This is okay.")
-   
-    // console.log(visitedCountries)]
-    const visitedCountriesValues = [...visitedCountries,country]
+    // console.log(Countriespromise)
 
-        SetvisitedCountries([visitedCountriesValues])
-   }
-   // console.log(countries[0])
+    const CountriesValue = use(Countriespromise);
+    const CountriesList = CountriesValue.countries
+    // console.log(CountriesList)
+
     return (
-        <div >
-            <h1>Hi guys. Welcome back to me...!</h1>
-            <h2>Total countries : {countries.length}</h2>
-            <h3>Visited Countries : {SetvisitedCountries}</h3>
 
-            <div className="countries-name">
+        <div>
+            <div>
+                <h3>Here are the Total countries: {CountriesValue.countries.length}</h3>
+            </div>
+            <div>
                 {
-                countries.map(country => <Country 
-                    country = {country} 
-                    key = {country.ccn3.ccn3}
-                    visitorCountriesfunction = {visitorCountriesfunction}
-                
-                >
-                    
-                </Country>)
+                   CountriesList.map((country => (
+                   <Country key={country.ccn3.ccn3} 
+                   country={country}>
+
+                   </Country>)))
+
                 }
             </div>
-            
         </div>
+
+        
     );
 };
 
-export default countries;
+export default Countries;
