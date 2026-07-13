@@ -2,8 +2,10 @@
     display:grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    border: green;
+    
+    /* border: 1px solid red; */
     border-radius: 10px;
     /* height: 100%; */
     align-items: stretch; 
+    margin: 10px;
 }
